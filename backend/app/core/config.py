@@ -43,7 +43,8 @@ class Settings(BaseSettings):
             "http://127.0.0.1:5174",
             "http://localhost:5175",
             "http://127.0.0.1:5175",
-            "https://attendx-ai-kappa.vercel.app"
+            "https://attendx-ai-kappa.vercel.app",
+            "https://rude-comics-camp.loca.lt"
         ]
         if self.DEBUG:
             origins.extend(["http://localhost:3000", "http://localhost:8000"])

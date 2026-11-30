@@ -36,7 +36,7 @@ export const StudentLogin: React.FC = () => {
     setLoading(true);
 
     try {
-      const loggedUser = await login(identifier.trim(), password);
+      const loggedUser = await login(identifier.trim(), password.trim());
       if (loggedUser.must_change_password) {
         navigate('/change-password');
       } else if (loggedUser.role === 'STUDENT') {
@@ -98,6 +98,30 @@ export const StudentLogin: React.FC = () => {
               <span>{errorMsg}</span>
             </div>
           )}
+
+          {/* Quick Demo Fill Card */}
+          <div className="p-3 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 flex items-center justify-between text-xs">
+            <div>
+              <p className="text-cyan-400 font-semibold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                Demo Student Credentials
+              </p>
+              <p className="text-[#A1AEC2] mt-0.5 text-[11px]">
+                rahul.verma@gcrg.edu.in • Student@123
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setIdentifier('rahul.verma@gcrg.edu.in');
+                setPassword('Student@123');
+                setErrorMsg(null);
+              }}
+              className="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 hover:border-cyan-400 font-medium transition-all shadow-[0_0_10px_rgba(34,211,238,0.2)] hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] text-[11px] cursor-pointer"
+            >
+              Fill Demo
+            </button>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <FormInput
