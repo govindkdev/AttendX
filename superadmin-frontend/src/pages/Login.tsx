@@ -69,30 +69,6 @@ export const Login: React.FC = () => {
             </div>
           )}
 
-          {/* Quick Demo Fill Card */}
-          <div className="mb-6 p-3 rounded-2xl bg-purple-950/30 border border-purple-500/30 flex items-center justify-between text-xs">
-            <div>
-              <p className="text-purple-400 font-semibold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
-                Super Admin Master Credentials
-              </p>
-              <p className="text-[#A1AEC2] mt-0.5 text-[11px]">
-                superadmin@attendx.com • SuperAdmin@123
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setIdentifier('superadmin@attendx.com');
-                setPassword('SuperAdmin@123');
-                setErrorMsg(null);
-              }}
-              className="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 hover:border-purple-400 font-medium transition-all shadow-[0_0_10px_rgba(168,85,247,0.2)] hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] text-[11px] cursor-pointer"
-            >
-              Fill Demo
-            </button>
-          </div>
-
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-bold text-[#A1AEC2] mb-1.5 uppercase tracking-wider">

@@ -1,0 +1,41 @@
+services:
+  # 1. FastAPI Shared Backend Web Service
+  - type: web
+    name: attendx-backend
+    env: python
+    region: oregon
+    plan: starter
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: false
+      - key: APP_NAME
+        value: AttendX
+      - key: DATABASE_URL
+        fromDatabase:
+          name: attendx-postgres
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        value: https://attendx-ai-kappa.vercel.app
+      - key: SUPERADMIN_FRONTEND_ORIGIN
+        value: https://superadmin-attendx.vercel.app
+      - key: FACE_SIMILARITY_THRESHOLD
+        value: "0.70"
+      - key: FACE_AMBIGUITY_MARGIN
+        value: "0.10"
+      - key: PAD_THRESHOLD
+        value: "0.65"
+
+databases:
+  # 2. Managed PostgreSQL Instance
+  - name: attendx-postgres
+    region: oregon
+    plan: free
+    databaseName: attendx_db
+    user: attendx_user

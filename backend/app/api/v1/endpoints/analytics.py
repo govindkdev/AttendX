@@ -39,12 +39,31 @@ async def get_dashboard_analytics(
     today = date.today()
 
     if current_user.role == UserRole.ADMIN:
-        # Admin Global Metrics
-        total_students = await db.scalar(select(func.count(StudentProfile.id))) or 0
-        total_teachers = await db.scalar(select(func.count(TeacherProfile.id))) or 0
-        total_departments = await db.scalar(select(func.count(Department.id))) or 0
-        total_courses = await db.scalar(select(func.count(Course.id))) or 0
-        total_subjects = await db.scalar(select(func.count(Subject.id))) or 0
+        inst_id = current_user.institution_id
+
+        if inst_id:
+            total_students = await db.scalar(
+                select(func.count(StudentProfile.id)).join(User, StudentProfile.user_id == User.id).where(User.institution_id == inst_id)
+            ) or 0
+            total_teachers = await db.scalar(
+                select(func.count(TeacherProfile.id)).join(User, TeacherProfile.user_id == User.id).where(User.institution_id == inst_id)
+            ) or 0
+            total_departments = await db.scalar(
+                select(func.count(Department.id)).where(Department.institution_id == inst_id)
+            ) or 0
+            total_courses = await db.scalar(
+                select(func.count(Course.id)).join(Department, Course.department_id == Department.id).where(Department.institution_id == inst_id)
+            ) or 0
+            total_subjects = await db.scalar(
+                select(func.count(Subject.id)).join(Department, Subject.department_id == Department.id).where(Department.institution_id == inst_id)
+            ) or 0
+        else:
+            total_students = await db.scalar(select(func.count(StudentProfile.id))) or 0
+            total_teachers = await db.scalar(select(func.count(TeacherProfile.id))) or 0
+            total_departments = await db.scalar(select(func.count(Department.id))) or 0
+            total_courses = await db.scalar(select(func.count(Course.id))) or 0
+            total_subjects = await db.scalar(select(func.count(Subject.id))) or 0
+
         total_lectures = await db.scalar(select(func.count(LectureSession.id))) or 0
 
         # Attendance stats

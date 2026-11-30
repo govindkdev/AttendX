@@ -376,17 +376,23 @@ class FaceProcessingService:
                 return 0.0
 
         if isinstance(template_data, dict):
-            scores = []
+            # Conservative verification against master normalized centroid vector
             centroid = template_data.get("centroid")
             if centroid and len(centroid) == len(query_vec):
-                scores.append(self.compute_similarity(query_vec, centroid))
+                return self.compute_similarity(query_vec, centroid)
 
+            # Fallback if template has samples but no centroid
             samples = template_data.get("samples", [])
-            for sample_vec in samples:
-                if len(sample_vec) == len(query_vec):
-                    scores.append(self.compute_similarity(query_vec, sample_vec))
+            valid_samples = [s for s in samples if len(s) == len(query_vec)]
+            if valid_samples:
+                arr = np.array(valid_samples, dtype=np.float32)
+                mean_vec = np.mean(arr, axis=0)
+                norm = np.linalg.norm(mean_vec)
+                if norm > 1e-6:
+                    mean_vec = mean_vec / norm
+                return self.compute_similarity(query_vec, mean_vec.tolist())
 
-            return max(scores) if scores else 0.0
+            return 0.0
 
         elif isinstance(template_data, list):
             if len(template_data) == len(query_vec):

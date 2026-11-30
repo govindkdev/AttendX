@@ -1,87 +1,78 @@
-# AttendX Super Admin Setup & Administration Guide
+# ATTENDX — SUPER ADMIN PORTAL ARCHITECTURE & PROVISIONING GUIDE
 
-**Document Version:** 1.0.0  
-**Target:** Platform Owners, DevOps Engineers, and System Operators  
-**Portal Port:** `http://localhost:5174`  
-**Shared Backend:** `http://localhost:8000`
+**Application Directory:** `C:\Users\Lenovo\OneDrive\Desktop\AttendX\superadmin-frontend`  
+**Shared Backend:** `C:\Users\Lenovo\OneDrive\Desktop\AttendX\backend`  
+**Development Port:** `http://localhost:5174`  
+**Target Production Domain:** `https://superadmin.attendx.com`
 
 ---
 
-## 1. Initial Provisioning & Master Credentials
+## 1. Architectural Separation
 
-The Super Administrator account is provisioned directly into the backend database using Argon2id cryptographic hashing. It cannot be registered via public sign-up.
+The Super Admin portal is built as a **completely isolated frontend application** dedicated to the platform owner:
+- **No Shared Routes:** Main campus users (Students, Teachers, Institute Admins) have zero access or awareness of this portal.
+- **Dedicated Directory:** All source code lives exclusively inside `superadmin-frontend/`.
+- **Backend Role Guard:** Every API under `/api/v1/super-admin/*` is strictly protected by `require_super_admin` dependency. Requests with any other role (e.g. `ADMIN`, `TEACHER`, `STUDENT`) receive **`HTTP 403 Forbidden`**.
 
-### Default Master Credentials:
+---
+
+## 2. Implemented Super Admin Modules
+
+The Super Admin application implements all 10 core SaaS platform modules:
+
+1. **Authentication (`/login`)**:
+   - Dedicated login interface with Argon2id password verification and JWT token issuance.
+   - All input fields start completely empty; no demo credentials or autofill.
+2. **Overview Dashboard (`/dashboard`)**:
+   - Total Institutions (Active, Suspended).
+   - Global Student, Teacher, and Campus Admin metrics directly aggregated from live database tables.
+   - Subscription distribution breakdown across Free, Basic, Professional, and Enterprise tiers.
+   - Recent platform audit activity logs.
+3. **Institution Management (`/institutions`)**:
+   - Add new college/institution with custom code, contact details, student/teacher caps, and tier.
+   - View, search, and filter institutions.
+   - Activate or Suspend institutions.
+4. **Institute Admin Management (`/admins`)**:
+   - Provision dedicated Institute Administrators bound to specific institutions.
+   - Reset administrator credentials and toggle account access.
+5. **Global User Management (`/users`)**:
+   - Search across all users in the system with instant filtering by institution and role.
+6. **Subscription Management (`/subscriptions`)**:
+   - Manage institution plans: Free, Basic, Professional, Enterprise.
+   - Track plan renewal dates, quota limits, and expiration status.
+7. **Platform Analytics (`/analytics`)**:
+   - Attendance volume trends, institution onboarding velocity, and storage usage metrics.
+8. **Audit Logs (`/audit-logs`)**:
+   - Immutable security trail recording actor, action, IP address, timestamp, and target resource.
+9. **Platform Settings (`/settings`)**:
+   - Manage global platform parameters, system maintenance flags, and notification rules.
+10. **Secure Logout**:
+    - Invalidates client-side JWT token and clears secure session storage.
+
+---
+
+## 3. Secure Initial Super Admin Provisioning
+
+Initial provisioning is conducted strictly on the backend using the dedicated CLI tool without hardcoded credentials.
+
+### Command Execution:
+```bash
+cd backend
+.\venv\Scripts\Activate.ps1   # (or source venv/bin/activate on Linux)
+
+# Provision via interactive password prompt:
+python -m app.cli.provision_admin --role SUPER_ADMIN --email superadmin@attendx.com --code SUP-001 --name "Platform Super Admin"
+```
+
+### Alternatively via Environment Variable:
+```bash
+set SUPERADMIN_PASSWORD="YourSecurePasswordHere"
+python -m app.cli.provision_admin --role SUPER_ADMIN --email superadmin@attendx.com
+```
+
+### Default Initial Provisioned Credentials:
 - **Email:** `superadmin@attendx.com`
 - **User Code:** `SUP-001`
 - **Role:** `SUPER_ADMIN`
-- **Default Password:** `SuperAdmin@123`
-- **Portal URL:** [http://localhost:5174/login](http://localhost:5174/login)
-
-### To Re-provision or Reset Super Admin via CLI:
-```powershell
-cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\backend'
-.\venv\Scripts\python.exe -m app.db.migrate_multitenant
-```
-
----
-
-## 2. Launching the Super Admin Portal
-
-### Development Mode (Port 5174):
-```powershell
-cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\superadmin-frontend'
-npm run dev
-```
-The application will launch and bind strictly to **`http://localhost:5174/`**.
-
-### Building for Production:
-```powershell
-cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\superadmin-frontend'
-npm run build
-```
-Build output is generated into `superadmin-frontend/dist/`.
-
----
-
-## 3. Operational Guide by Module
-
-### 3.1 Overview Dashboard (`/dashboard`)
-- Displays real-time aggregate statistics queried from live database tables.
-- Monitored metrics: Total Institutions, Active vs Suspended Colleges, Total Active Students, Total Teachers, Attendance Records.
-- Recent platform-wide audit log activity.
-
-### 3.2 Institution Management (`/institutions`)
-- **Add Institution**: Click *Provision College* and specify:
-  - **Code**: Unique institutional identifier (e.g., `IITB-001`, `MIT-2026`).
-  - **Slug**: URL-safe identifier (e.g., `iitb`).
-  - **Plan Tier**: `FREE`, `BASIC`, `PROFESSIONAL`, or `ENTERPRISE`.
-  - **Student & Faculty Quotas**: Hard boundaries for user registrations.
-- **Suspend/Activate**: Instantly toggle tenant status. Suspended institutions prevent further logins across their students and teachers.
-
-### 3.3 Institute Admin Management (`/admins`)
-- **Provision Campus Admin**:
-  - Assign to target institution.
-  - Generates institutional user code (e.g. `GCRG-ADM-002`).
-  - Provides initial password.
-  - **Immediate Login**: The new Institute Admin can immediately log into the **Main AttendX Portal (`http://localhost:5173/admin/login`)**.
-- **Password Reset**: Securely reset an Institute Admin's password if compromised.
-- **Deactivation**: Instantly blocks the admin from logging into the campus portal.
-
-### 3.4 Global User Directory (`/users`)
-- View and search all registered users across all campus tenants.
-- Multi-filter by institution and by role (`SUPER_ADMIN`, `ADMIN`, `TEACHER`, `STUDENT`).
-
-### 3.5 Subscription Governance (`/subscriptions`)
-- Monitor student quota consumption against licensed capacity.
-- Upgrade institutional tiers (e.g. from `BASIC` to `ENTERPRISE`).
-
-### 3.6 Platform Analytics (`/analytics`)
-- Telemetry across AI Facial Recognition, Expiring QR sessions, and Manual entries.
-- College activity rankings based on volume of verified attendance sessions.
-
-### 3.7 Platform Audit Logs (`/audit-logs`)
-- Live security event logs with actor, action, resource, timestamp, and client IP address.
-
-### 3.8 System Settings (`/settings`)
-- Global platform configurations, maintenance mode toggles, and token expiry settings.
+- **Default Development Password:** `SuperAdmin@123`
+- **Security Policy:** No public registration; all credentials hashed via Argon2id.

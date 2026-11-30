@@ -28,9 +28,9 @@ AttendX operates two completely separated frontend applications sharing a single
 - **Role:** `SUPER_ADMIN`
 
 ### AttendX Main Campus Portal (Port 5173)
-- **Institute Administrator:** `admin@gcrg.edu.in` *(or `ADM-001`)* | `Govind@123` | Role: `ADMIN`
-- **Faculty / Teacher:** `govindkush@gmail.com` *(or `TCH-2026-0001`)* | `Govind@123` | Role: `TEACHER`
-- **Campus Student:** `govindkush749@gmail.com` *(or `STU-2026-0001`)* | `Govind@123` | Role: `STUDENT`
+- **Institute Administrator:** `admin@gcrg.edu.in` *(or `ADM-001`)* | `Admin@123` | Role: `ADMIN`
+- **Faculty / Teacher:** `rajesh.kumar@gcrg.edu.in` *(or `FAC-001` / `EMP-001`)* | `Teacher@123` | Role: `TEACHER`
+- **Campus Student:** `rahul.verma@gcrg.edu.in` *(or `STU-001` / `2026CSE001`)* | `Student@123` | Role: `STUDENT`
 
 ---
 

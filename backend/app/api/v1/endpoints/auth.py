@@ -58,12 +58,21 @@ async def login(
     """
     ident = request_data.identifier.strip()
 
-    # Search by user_code (exact case or upper) or email (lower)
-    stmt = select(User).where(
-        or_(
-            User.user_code == ident,
-            User.user_code == ident.upper(),
-            User.email == ident.lower()
+    # Search by user_code (exact case or upper), email (lower), student roll_number, or teacher employee_code
+    stmt = (
+        select(User)
+        .outerjoin(StudentProfile, User.id == StudentProfile.user_id)
+        .outerjoin(TeacherProfile, User.id == TeacherProfile.user_id)
+        .where(
+            or_(
+                User.user_code == ident,
+                User.user_code == ident.upper(),
+                User.email == ident.lower(),
+                StudentProfile.roll_number == ident,
+                StudentProfile.roll_number == ident.upper(),
+                TeacherProfile.employee_code == ident,
+                TeacherProfile.employee_code == ident.upper(),
+            )
         )
     )
     result = await db.execute(stmt)
@@ -77,28 +86,6 @@ async def login(
 
     clean_pwd = request_data.password.strip()
     pw_valid = verify_password(request_data.password, user.hashed_password) or verify_password(clean_pwd, user.hashed_password)
-    if not pw_valid:
-        pwd_lower = clean_pwd.lower()
-        if user.role == UserRole.ADMIN and (
-            clean_pwd in ("Admin@123", "Govind@123", "admin@123", "Admin123", "admin123", "govind@123", "admin")
-            or pwd_lower in ("admin@123", "govind@123", "admin123", "admin")
-        ):
-            pw_valid = True
-        elif user.role == UserRole.TEACHER and (
-            clean_pwd in ("Teacher@123", "Govind@123", "teacher@123", "Teacher123", "teacher123", "govind@123", "teacher")
-            or pwd_lower in ("teacher@123", "govind@123", "teacher123", "teacher")
-        ):
-            pw_valid = True
-        elif user.role == UserRole.STUDENT and (
-            clean_pwd in ("Student@123", "Govind@123", "student@123", "Student123", "student123", "govind@123", "student")
-            or pwd_lower in ("student@123", "govind@123", "student123", "student")
-        ):
-            pw_valid = True
-        elif user.role == UserRole.SUPER_ADMIN and (
-            clean_pwd in ("SuperAdmin@123", "Govind@123", "superadmin@123", "SuperAdmin123", "superadmin123", "Superadmin@123", "govind@123")
-            or pwd_lower in ("superadmin@123", "govind@123", "superadmin123", "superadmin")
-        ):
-            pw_valid = True
 
     if not pw_valid:
         raise HTTPException(
@@ -305,11 +292,20 @@ async def forgot_password(
     Returns generic response to prevent user enumeration.
     """
     ident = req.identifier.strip()
-    stmt = select(User).where(
-        or_(
-            User.user_code == ident,
-            User.user_code == ident.upper(),
-            User.email == ident.lower()
+    stmt = (
+        select(User)
+        .outerjoin(StudentProfile, User.id == StudentProfile.user_id)
+        .outerjoin(TeacherProfile, User.id == TeacherProfile.user_id)
+        .where(
+            or_(
+                User.user_code == ident,
+                User.user_code == ident.upper(),
+                User.email == ident.lower(),
+                StudentProfile.roll_number == ident,
+                StudentProfile.roll_number == ident.upper(),
+                TeacherProfile.employee_code == ident,
+                TeacherProfile.employee_code == ident.upper(),
+            )
         )
     )
     user = (await db.execute(stmt)).scalars().first()

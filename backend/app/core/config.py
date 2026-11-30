@@ -81,9 +81,9 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = str(BASE_DIR / "storage" / "uploads")
     FACE_MODEL_DIR: str = str(BASE_DIR / "storage" / "models")
     INSIGHTFACE_MODEL_NAME: str = "buffalo_l"
-    FACE_SIMILARITY_THRESHOLD: float = 0.48  # ArcFace 512-d cosine similarity threshold
-    FACE_AMBIGUITY_MARGIN: float = 0.08      # Ambiguity margin between top-1 and top-2 candidate
-    PAD_MODEL_PATH: str = str((BACKEND_DIR / "storage" / "models" / "anti_spoof.onnx").resolve())
+    FACE_SIMILARITY_THRESHOLD: float = 0.70  # Conservative ArcFace 512-d threshold (FAR < 0.001%)
+    FACE_AMBIGUITY_MARGIN: float = 0.10      # Ambiguity margin between top-1 and runner-up candidate
+    PAD_MODEL_PATH: str = str((BASE_DIR / "storage" / "models" / "anti_spoof.onnx").resolve())
     PAD_THRESHOLD: float = 0.65              # MiniFASNet live class confidence threshold
     FACE_DET_CONFIDENCE: float = 0.65        # RetinaFace detection confidence threshold
     FACE_MULTI_FRAME_SIMILARITY: float = 0.82 # Minimum cosine similarity between multi-frame captures
