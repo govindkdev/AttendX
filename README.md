@@ -1,222 +1,142 @@
-# AttendX — AI-Powered Smart Attendance & Institute Management System
+# AttendX — Multi-College Smart Attendance & SaaS Platform Engine
 
-**Official Institution:** GCRG Group of Institutions  
-**Location:** Lucknow, Uttar Pradesh, India  
-**Initial Provisioned Administrator:** Govind Kushwaha (`ADM-001`)  
-
----
-
-## 1. Project Overview
-
-**AttendX** is an enterprise-grade Smart Attendance and Institute Management System engineered specifically for the GCRG Group of Institutions, Lucknow. Designed to eliminate attendance fraud, proxy check-ins, and paperwork overhead, AttendX combines:
-
-- **Biometric Face Verification:** WebRTC camera access, 128-dimensional facial embedding vectors, and cosine similarity matching.
-- **Dynamic Signed QR Codes:** Cryptographic HMAC-SHA256 tokens with short expiration windows to prevent off-site sharing.
-- **Geofence Enforcement:** Haversine WGS-84 coordinate validation ensuring check-ins occur strictly within the Lucknow campus perimeter (26.8467° N, 80.9462° E).
-- **AttendX AI Assistant:** Natural-language conversational query engine powered by schema-aware database introspection.
-- **Multi-Channel Alerts:** Real-time notifications and lecture-end parent email/SMS alerts for absent students.
-- **Audited Compliance:** Immutable audit logs and formula-injection-safe Excel, CSV, and official PDF report exports.
+**Platform:** AttendX Multi-Tenant SaaS Engine  
+**Primary Institution:** GCRG Group of Institutions (Tenant #1, Lucknow, India)  
+**Architecture:** Shared Asynchronous FastAPI Core + Dual Independent Frontends  
 
 ---
 
-## 2. Absolute No-Demo-Data Policy
+## 1. Multi-Portal Topography
 
-In strict accordance with the master system architecture, AttendX contains **zero synthetic or fake demo data**.
-- There are no fake students, fake teachers, fake timetable entries, or fake attendance records in the database.
-- Every dashboard metric and analytics report queries real, authenticated database records.
-- In unpopulated states, AttendX presents professional empty states guiding authorized users to register legitimate institute entities.
-- The **only** pre-provisioned account is the initial System Administrator (`ADM-001`).
+AttendX operates two completely separated frontend applications sharing a single, high-performance FastAPI backend and database:
 
----
-
-## 3. Technology Stack
-
-### Frontend
-- **Framework:** React 19, TypeScript, Vite
-- **Styling & UI:** Tailwind CSS v4, Lucide React
-- **Routing & State:** React Router v7, TanStack Query v5, React Hook Form, Zod
-- **Data Visualization:** Recharts
-- **Testing:** Vitest, React Testing Library, JSDOM
-
-### Backend
-- **Language & API:** Python 3.12+, FastAPI, Pydantic v2
-- **ORM & Database:** SQLAlchemy 2.0 (Async), Alembic, PostgreSQL (Production) / Async SQLite (`aiosqlite`)
-- **Computer Vision & Biometrics:** OpenCV (`opencv-python-headless`), NumPy vector cosine similarity
-- **Security & Cryptography:** Argon2id (`Type.ID`), PyJWT, HMAC-SHA256, secrets
-- **Reporting & Exports:** openpyxl (Excel), ReportLab (PDF), CSV with UTF-8 BOM
-- **Testing:** Pytest, HTTPX AsyncClient
+| Portal | Local URL | Directory | Target Audience | Access Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **AttendX Campus Portal** | [http://localhost:5173](http://localhost:5173) | `frontend/` | Campus Students, Faculty, Institute Admins | `STUDENT`, `TEACHER`, `ADMIN` |
+| **Super Admin Platform Portal** | [http://localhost:5174](http://localhost:5174) | `superadmin-frontend/` | Platform Owner, SaaS Operators | `SUPER_ADMIN` |
+| **Shared Backend API** | [http://localhost:8000](http://localhost:8000) | `backend/` | Centralized Core REST Engine | Automated & Authenticated |
+| **Swagger Interactive Docs** | [http://localhost:8000/docs](http://localhost:8000/docs) | `backend/` | Interactive API Schema & Probes | Developers & Admins |
 
 ---
 
-## 4. Folder Structure
+## 2. Verified Master Credentials
+
+### Super Admin Platform Portal (Port 5174)
+- **URL:** [http://localhost:5174/login](http://localhost:5174/login)
+- **Identifier:** `superadmin@attendx.com` *(or `SUP-001`)*
+- **Password:** `SuperAdmin@123`
+- **Role:** `SUPER_ADMIN`
+
+### AttendX Main Campus Portal (Port 5173)
+- **Institute Administrator:** `admin@gcrg.edu.in` *(or `ADM-001`)* | `Govind@123` | Role: `ADMIN`
+- **Faculty / Teacher:** `govindkush@gmail.com` *(or `TCH-2026-0001`)* | `Govind@123` | Role: `TEACHER`
+- **Campus Student:** `govindkush749@gmail.com` *(or `STU-2026-0001`)* | `Govind@123` | Role: `STUDENT`
+
+---
+
+## 3. Project Directory Structure
 
 ```
 AttendX/
-├── backend/
-│   ├── alembic/                # Async database migrations
+├── backend/                       # Shared FastAPI asynchronous backend (Port 8000)
 │   ├── app/
-│   │   ├── api/v1/endpoints/   # Modular REST API routes
-│   │   ├── core/               # Security, config & admin provisioning
-│   │   ├── db/                 # Async database session & engine
-│   │   ├── models/             # SQLAlchemy entity models
-│   │   ├── permissions/        # RBAC dependency guards
-│   │   ├── schemas/            # Pydantic request & response schemas
-│   │   ├── services/           # Face recognition, QR, AI & reporting
-│   │   └── main.py             # FastAPI entry point & lifespan
-│   ├── tests/                  # Pytest async test suite
-│   ├── alembic.ini
+│   │   ├── api/v1/endpoints/      # REST API endpoints (including super_admin.py)
+│   │   ├── core/                  # Security, config, provisioning
+│   │   ├── db/                    # Async session, SQLite DB, migrate_multitenant.py
+│   │   ├── models/                # SQLAlchemy models (Institution, UserRole, etc.)
+│   │   ├── permissions/           # RBAC dependency guards (require_super_admin)
+│   │   └── main.py                # FastAPI app entry point & CORS
+│   ├── tests/                     # Pytest automated test suite (22/22 passing)
 │   └── requirements.txt
-├── frontend/
+│
+├── frontend/                      # AttendX Main Campus Portal (Port 5173)
+│   ├── src/                       # Student, Teacher, and Institute Admin UI
+│   ├── public/                    # Assets, logos, and favicon
+│   ├── vercel.json                # SPA routing rewrites
+│   └── package.json
+│
+├── superadmin-frontend/           # NEW Separate Super Admin Portal (Port 5174)
 │   ├── src/
-│   │   ├── components/         # Shared UI, Navbar, Footer, Sidebar, AI Widget
-│   │   ├── features/           # AuthContext & state providers
-│   │   ├── layouts/            # PublicLayout & PortalLayout
-│   │   ├── pages/              # 45 complete pages across 5 portals:
-│   │   │   ├── public/         # Home, About, Features, How It Works, Security, Contact
-│   │   │   ├── auth/           # Login, CreateAccount, ForgotPassword, ChangePassword
-│   │   │   ├── student/        # Student Dashboard, Face, QR, Timetable, History, Leaves...
-│   │   │   ├── teacher/        # Teacher Dashboard, Start Session, QR, Manual, Classes...
-│   │   │   └── admin/          # Admin Dashboard, Students, Faculty, Classes, Geofence, Audit...
-│   │   ├── services/           # Axios/Fetch API client & blob downloaders
-│   │   ├── types/              # Comprehensive TypeScript interfaces
-│   │   ├── App.tsx             # Route definitions & RBAC guards
-│   │   └── main.tsx
-│   ├── tests/                  # Vitest unit test suite
-│   ├── package.json
-│   └── vite.config.ts
-├── docs/
-│   ├── architecture.md         # Full system architecture & data flow diagrams
-│   ├── database-schema.md      # Data dictionary & relational schema catalog
-│   ├── api-guide.md            # Complete REST API documentation & payloads
-│   ├── security.md             # Argon2id, biometric privacy & threat mitigation
-│   ├── deployment.md           # Docker, Nginx & production deployment guide
-│   └── testing.md              # Quality assurance matrix & test documentation
-├── scripts/
-│   └── provision_admin.py      # Administrator provisioning CLI
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
+│   │   ├── components/            # Sidebar, TopHeader, StatCard, Modal, Badge
+│   │   ├── context/               # Super Admin AuthContext
+│   │   ├── layouts/               # SuperAdminLayout
+│   │   ├── pages/                 # 9 Dedicated Platform Modules:
+│   │   │   ├── Login.tsx          # Dedicated Super Admin login
+│   │   │   ├── Dashboard.tsx      # Platform overview & real DB telemetry
+│   │   │   ├── Institutions.tsx   # Provision, edit, and suspend colleges
+│   │   │   ├── Admins.tsx         # Provision and govern campus administrators
+│   │   │   ├── Users.tsx          # Global cross-campus user directory
+│   │   │   ├── Subscriptions.tsx  # Free, Basic, Pro, Enterprise tier limits
+│   │   │   ├── Analytics.tsx      # Cross-tenant telemetry and verification modes
+│   │   │   ├── AuditLogs.tsx      # Immutable platform security trail
+│   │   │   └── Settings.tsx       # Global SaaS configurations
+│   │   └── services/              # Super Admin API client
+│   ├── index.html
+│   ├── vercel.json                # SPA routing rewrites
+│   └── package.json
+│
+├── PROJECT_AUDIT.md               # Complete architecture & security audit
+├── IMPLEMENTATION_PLAN.md         # Staged multi-tenant upgrade plan
+├── MULTI_TENANT_ARCHITECTURE.md   # SaaS tenancy model & row-level security
+├── SUPERADMIN_SETUP.md            # Operator guide for Super Admin portal
+├── DEPLOYMENT_GUIDE.md            # Multi-domain production deployment manual
+├── TEST_REPORT.md                 # 26/26 automated verification matrix
 └── README.md
 ```
 
 ---
 
-## 5. Quickstart Guide
+## 4. Local Execution Guide
 
-### Prerequisites
-- Python 3.12+
-- Node.js 18+ and npm
+To run the complete platform locally:
 
----
-
-### Step 1: Backend Setup
-```bash
-cd backend
-
-# Create and activate virtual environment
-python -m venv venv
-
-# Windows PowerShell:
-.\venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-
-# Install dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
+### Terminal 1: Backend Server (Port 8000)
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\backend'
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
----
-
-### Step 2: Provision Initial Administrator
-To provision the initial administrator for GCRG Group of Institutions:
-```bash
-python ../scripts/provision_admin.py --password "Govind@123"
-```
-**Administrator Credentials:**
-- **Admin ID:** `ADM-001`
-- **Full Name:** `Govind Kushwaha`
-- **Email:** `admin@gcrg.edu.in`
-- **Initial Password:** `Govind@123`
-*(Note: A mandatory password rotation is enforced upon first login.)*
-
----
-
-### Step 3: Start the Backend Server
-```bash
-# In the backend directory with venv activated:
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-- API Root: `http://localhost:8000`
-- Swagger Documentation: `http://localhost:8000/docs`
-- Health Probe: `http://localhost:8000/health`
-
----
-
-### Step 4: Frontend Setup & Launch
-Open a new terminal window:
-```bash
-cd frontend
-
-# Install dependencies
-npm install --legacy-peer-deps
-
-# Start Vite development server
+### Terminal 2: AttendX Campus Portal (Port 5173)
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\frontend'
 npm run dev
 ```
-- Application Portal: `http://localhost:5173`
 
----
-
-## 6. Running Tests
-
-### Backend Test Suite (Pytest)
-```bash
-cd backend
-.\venv\Scripts\python.exe -m pytest tests -v
+### Terminal 3: Super Admin Platform Portal (Port 5174)
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\superadmin-frontend'
+npm run dev
 ```
-*Executes 12 test suites covering authentication, biometric similarity, QR signing, GPS geofencing, reports, and AI query introspection.*
 
-### Frontend Test Suite (Vitest)
-```bash
-cd frontend
-npm test
+---
+
+## 5. Verification & Test Execution
+
+### Run Comprehensive Multi-Tenant Integration Suite:
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\backend'
+.\venv\Scripts\python.exe verify_superadmin_full.py
 ```
-*Executes unit and integration tests verifying zero-data empty states, auth token lifecycle, and GCRG institutional branding.*
 
-### Frontend Production Build
-```bash
-cd frontend
-npm run build
+### Run Backend Pytest Suite:
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\backend'
+.\venv\Scripts\python.exe -m pytest tests/
 ```
-*Performs full TypeScript compilation (`tsc -b`) and asset bundling via Vite.*
+
+### Test Both Frontend Builds:
+```powershell
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\frontend'; npm run build
+cd 'C:\Users\Lenovo\OneDrive\Desktop\AttendX\superadmin-frontend'; npm run build
+```
 
 ---
 
-## 7. Portal Access Overview
+## 6. Architecture Documentation Index
 
-| Portal | URL Path | Access Policy |
-|---|---|---|
-| **Public Website** | `/`, `/about`, `/features`, `/how-it-works`, `/security`, `/contact` | Public / Unrestricted |
-| **Authentication** | `/login`, `/create-account`, `/forgot-password`, `/change-password` | Public / Activation |
-| **Student Portal** | `/student/*` (`dashboard`, `face-attendance`, `scan-qr`, `timetable`...) | Role: `STUDENT` |
-| **Teacher Portal** | `/teacher/*` (`dashboard`, `start-attendance`, `qr-attendance`, `reports`...) | Role: `TEACHER` |
-| **Admin Portal** | `/admin/*` (`dashboard`, `students`, `teachers`, `gps-settings`, `audit-logs`...) | Role: `ADMIN` |
-
----
-
-## 8. Documentation Sitemap
-
-For comprehensive documentation, see the `docs/` directory:
-- [Architecture & System Design](docs/architecture.md)
-- [Database Schema & Data Dictionary](docs/database-schema.md)
-- [REST API Guide & Endpoints](docs/api-guide.md)
-- [Security Architecture & Threat Mitigation](docs/security.md)
-- [Production Deployment & Docker](docs/deployment.md)
-- [Quality Assurance & Testing Guide](docs/testing.md)
-
----
-
-## 9. License & Governance
-
-Copyright © 2026 GCRG Group of Institutions, Lucknow, Uttar Pradesh, India. All rights reserved. Built with React, Python FastAPI, PostgreSQL, and Computer Vision.
+- [`PROJECT_AUDIT.md`](PROJECT_AUDIT.md) — Comprehensive technical audit of initial and upgraded codebase.
+- [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) — Detailed staged architectural roadmap.
+- [`MULTI_TENANT_ARCHITECTURE.md`](MULTI_TENANT_ARCHITECTURE.md) — Multi-institution tenancy model and RBAC barriers.
+- [`SUPERADMIN_SETUP.md`](SUPERADMIN_SETUP.md) — Platform administration, module guides, and provisioning CLI.
+- [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md) — Domain mapping, environment examples, and Vercel/Nginx configs.
+- [`TEST_REPORT.md`](TEST_REPORT.md) — Execution evidence across all 26 verification cases.

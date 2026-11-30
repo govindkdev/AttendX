@@ -50,8 +50,8 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
             ref={ref}
             className={`w-full bg-[#0D1525] border ${
               error
-                ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20'
-                : 'border-[#23334A] focus:border-[#3B82F6] focus:ring-[#3B82F6]/20'
+                ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20 focus:shadow-[0_0_15px_rgba(239,68,68,0.3)]'
+                : 'border-[#23334A] hover:border-[#3B82F6]/50 focus:border-[#3B82F6] focus:shadow-[0_0_15px_rgba(59,130,246,0.3)] focus:ring-[#3B82F6]/20'
             } text-[#F8FAFC] placeholder-[#64748B] text-sm rounded-xl py-2.5 px-3.5 transition-all focus:outline-none focus:ring-2 ${
               Icon ? 'pl-10' : ''
             } ${rightElement ? 'pr-11' : ''} ${className}`}

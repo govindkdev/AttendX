@@ -30,7 +30,8 @@ from app.api.v1.endpoints import (
     notifications,
     settings as settings_ep,
     audit,
-    ai
+    ai,
+    super_admin
 )
 
 @asynccontextmanager
@@ -127,3 +128,4 @@ app.include_router(notifications.router, prefix=api_v1_prefix)
 app.include_router(settings_ep.router, prefix=api_v1_prefix)
 app.include_router(audit.router, prefix=api_v1_prefix)
 app.include_router(ai.router, prefix=api_v1_prefix)
+app.include_router(super_admin.router, prefix=api_v1_prefix)

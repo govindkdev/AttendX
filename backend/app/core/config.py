@@ -29,11 +29,22 @@ class Settings(BaseSettings):
 
     # CORS & Origins
     FRONTEND_ORIGIN: str = "http://localhost:5173"
+    SUPERADMIN_FRONTEND_ORIGIN: str = "http://localhost:5174"
     BACKEND_PUBLIC_URL: str = "http://localhost:8000"
 
     @property
     def cors_origins(self) -> List[str]:
-        origins = [self.FRONTEND_ORIGIN, "http://localhost:5173", "http://127.0.0.1:5173"]
+        origins = [
+            self.FRONTEND_ORIGIN,
+            self.SUPERADMIN_FRONTEND_ORIGIN,
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:5174",
+            "http://127.0.0.1:5174",
+            "http://localhost:5175",
+            "http://127.0.0.1:5175",
+            "https://attendx-ai-kappa.vercel.app"
+        ]
         if self.DEBUG:
             origins.extend(["http://localhost:3000", "http://localhost:8000"])
         return list(set(origins))

@@ -10,21 +10,21 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-12">
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-2">
-            <Link to="/" className="flex items-center space-x-3 text-[#F8FAFC]">
+            <Link to="/" className="flex items-center space-x-3 text-[#F8FAFC] group">
               <img
                 src="/assets/attendx-logo.png"
                 alt="AttendX"
-                className="w-9 h-9 object-contain rounded-xl"
+                className="w-9 h-9 object-contain rounded-xl group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all"
               />
               <span className="text-xl font-bold tracking-tight">
-                Attend<span className="text-[#3B82F6]">X</span>
+                Attend<span className="text-[#3B82F6] group-hover:text-[#22D3EE] group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.7)] transition-all">X</span>
               </span>
             </Link>
             <p className="text-xs leading-relaxed text-[#A1AEC2] max-w-sm">
               Smart Attendance. Smarter Campus. Verified Identity. Trusted Insights. Intelligent face verification, cryptographic signed QR tokens, and campus location validation.
             </p>
             <div className="flex items-center space-x-2 text-xs text-[#64748B]">
-              <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+              <ShieldCheck className="w-4 h-4 text-[#22C55E] drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]" />
               <span>Campus Identity & Attendance Platform</span>
             </div>
           </div>
@@ -36,17 +36,17 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/about" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/how-it-works" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/how-it-works" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   How It Works
                 </Link>
               </li>
@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent('attendx:open-portal-modal'))}
-                  className="hover:text-[#3B82F6] transition-colors cursor-pointer text-left"
+                  className="hover:text-[#3B82F6] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.6)] transition-all cursor-pointer text-left"
                 >
                   Portals & Login
                 </button>
@@ -69,22 +69,22 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/features" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/features" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   AI Face Recognition
                 </Link>
               </li>
               <li>
-                <Link to="/features" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/features" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   QR-Based Attendance
                 </Link>
               </li>
               <li>
-                <Link to="/features" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/features" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   GPS Geofencing
                 </Link>
               </li>
               <li>
-                <Link to="/features" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/features" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   Attendance Analytics
                 </Link>
               </li>
@@ -98,20 +98,20 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/security" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/security" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   Role-Based Access
                 </Link>
               </li>
               <li>
-                <Link to="/security" className="hover:text-[#F8FAFC] transition-colors">
+                <Link to="/security" className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all">
                   Audit Logs
                 </Link>
               </li>
-              <li className="pt-2 flex items-center text-[#A1AEC2]">
-                <Mail className="w-3.5 h-3.5 mr-2 text-[#3B82F6]" /> support@attendx.com
+              <li className="pt-2 flex items-center text-[#A1AEC2] hover:text-white transition-colors">
+                <Mail className="w-3.5 h-3.5 mr-2 text-[#3B82F6] drop-shadow-[0_0_6px_#3B82F6]" /> support@attendx.com
               </li>
-              <li className="flex items-center text-[#A1AEC2]">
-                <Phone className="w-3.5 h-3.5 mr-2 text-[#3B82F6]" /> +91 (522) 200-4000
+              <li className="flex items-center text-[#A1AEC2] hover:text-white transition-colors">
+                <Phone className="w-3.5 h-3.5 mr-2 text-[#3B82F6] drop-shadow-[0_0_6px_#3B82F6]" /> +91 (522) 200-4000
               </li>
             </ul>
           </div>

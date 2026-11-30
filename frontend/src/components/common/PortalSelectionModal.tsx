@@ -16,7 +16,8 @@ interface PortalOption {
   iconBg: string;
   iconColor: string;
   iconBorder: string;
-  hoverBorder: string;
+  hoverCard: string;
+  arrowHoverColor: string;
   badge?: string;
 }
 
@@ -27,10 +28,11 @@ const portalOptions: PortalOption[] = [
     shortDescription: 'Institutional management',
     path: '/admin/login',
     icon: Shield,
-    iconBg: 'bg-purple-500/10',
-    iconColor: 'text-[#8B5CF6]',
-    iconBorder: 'border-purple-500/20',
-    hoverBorder: 'hover:border-[#8B5CF6]/50',
+    iconBg: 'bg-purple-500/15',
+    iconColor: 'text-[#A855F7]',
+    iconBorder: 'border-purple-500/30',
+    hoverCard: 'hover:border-[#8B5CF6] hover:bg-[#151D35] hover:shadow-[0_0_30px_rgba(139,92,246,0.35)]',
+    arrowHoverColor: 'group-hover:text-[#A855F7]',
   },
   {
     id: 'teacher',
@@ -38,10 +40,11 @@ const portalOptions: PortalOption[] = [
     shortDescription: 'Manage classes and attendance',
     path: '/teacher/login',
     icon: User,
-    iconBg: 'bg-blue-500/10',
+    iconBg: 'bg-blue-500/15',
     iconColor: 'text-[#3B82F6]',
-    iconBorder: 'border-blue-500/20',
-    hoverBorder: 'hover:border-[#3B82F6]/50',
+    iconBorder: 'border-blue-500/30',
+    hoverCard: 'hover:border-[#3B82F6] hover:bg-[#101C35] hover:shadow-[0_0_30px_rgba(59,130,246,0.35)]',
+    arrowHoverColor: 'group-hover:text-[#3B82F6]',
   },
   {
     id: 'student',
@@ -49,10 +52,11 @@ const portalOptions: PortalOption[] = [
     shortDescription: 'Access attendance and timetable',
     path: '/student/login',
     icon: GraduationCap,
-    iconBg: 'bg-cyan-500/10',
+    iconBg: 'bg-cyan-500/15',
     iconColor: 'text-[#22D3EE]',
-    iconBorder: 'border-cyan-500/20',
-    hoverBorder: 'hover:border-[#22D3EE]/50',
+    iconBorder: 'border-cyan-500/30',
+    hoverCard: 'hover:border-[#22D3EE] hover:bg-[#0E2033] hover:shadow-[0_0_30px_rgba(34,211,238,0.35)]',
+    arrowHoverColor: 'group-hover:text-[#22D3EE]',
   },
 ];
 
@@ -108,7 +112,7 @@ export const PortalSelectionModal: React.FC<PortalSelectionModalProps> = ({ isOp
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#080D19]/80 backdrop-blur-md modal-backdrop-animate"
     >
       <div
-        className="relative w-full max-w-md bg-[#111D30] border border-[#23334A] rounded-2xl p-5 sm:p-7 shadow-2xl shadow-blue-950/60 text-[#F8FAFC] modal-card-animate"
+        className="relative w-full max-w-md bg-[#111D30] border border-[#2B3E60] rounded-2xl p-5 sm:p-7 shadow-[0_0_50px_rgba(37,99,235,0.25)] text-[#F8FAFC] modal-card-animate"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top-Right Quick Close Button */}
@@ -116,25 +120,25 @@ export const PortalSelectionModal: React.FC<PortalSelectionModalProps> = ({ isOp
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 p-1.5 rounded-xl text-[#A1AEC2] hover:text-[#F8FAFC] hover:bg-[#16243A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+          className="absolute top-4 right-4 p-1.5 rounded-xl text-[#A1AEC2] hover:text-[#22D3EE] hover:bg-[#16243A] hover:shadow-[0_0_12px_rgba(34,211,238,0.3)] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
         <div className="text-center mb-6 pr-6 pl-6">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500/15 to-purple-500/15 border border-[#23334A] flex items-center justify-center mx-auto mb-3 shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-[#3B82F6]/40 flex items-center justify-center mx-auto mb-3 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
             <img
               src="/assets/attendx-logo.png"
               alt="AttendX"
-              className="w-6 h-6 object-contain"
+              className="w-7 h-7 object-contain drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]"
             />
           </div>
           <h2
             id="portal-modal-heading"
             className="text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC] font-heading"
           >
-            Welcome to AttendX
+            Welcome to Attend<span className="text-[#3B82F6] drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]">X</span>
           </h2>
           <p
             id="portal-modal-subheading"
@@ -153,11 +157,11 @@ export const PortalSelectionModal: React.FC<PortalSelectionModalProps> = ({ isOp
                 key={option.id}
                 type="button"
                 onClick={() => handleSelectPortal(option.path)}
-                className={`w-full flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-[#23334A] bg-[#0D1525]/80 hover:bg-[#16243A] ${option.hoverBorder} transition-all duration-200 group text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] shadow-xs`}
+                className={`w-full flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-[#23334A] bg-[#0D1525]/90 ${option.hoverCard} hover:-translate-y-1 hover:scale-[1.015] active:scale-[0.99] transition-all duration-250 group text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] shadow-sm`}
               >
                 <div className="flex items-center space-x-3.5 min-w-0">
                   <div
-                    className={`w-10 h-10 rounded-xl ${option.iconBg} ${option.iconColor} border ${option.iconBorder} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}
+                    className={`w-11 h-11 rounded-xl ${option.iconBg} ${option.iconColor} border ${option.iconBorder} flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:shadow-[0_0_16px_currentColor] transition-all duration-250`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
@@ -165,12 +169,12 @@ export const PortalSelectionModal: React.FC<PortalSelectionModalProps> = ({ isOp
                     <h3 className="text-sm sm:text-base font-semibold text-[#F8FAFC] group-hover:text-white transition-colors truncate">
                       {option.label}
                     </h3>
-                    <p className="text-xs text-[#A1AEC2] truncate leading-tight mt-0.5">
+                    <p className="text-xs text-[#A1AEC2] group-hover:text-slate-300 truncate leading-tight mt-0.5">
                       {option.shortDescription}
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#F8FAFC] group-hover:translate-x-1 transition-all shrink-0 ml-3" />
+                <ArrowRight className={`w-4 h-4 text-[#64748B] ${option.arrowHoverColor} group-hover:translate-x-1.5 transition-all shrink-0 ml-3`} />
               </button>
             );
           })}
@@ -181,7 +185,7 @@ export const PortalSelectionModal: React.FC<PortalSelectionModalProps> = ({ isOp
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[#A1AEC2] hover:text-[#F8FAFC] bg-[#16243A]/80 hover:bg-[#16243A] border border-[#23334A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-[#A1AEC2] hover:text-[#F8FAFC] bg-[#16243A]/80 hover:bg-[#1C2C47] hover:border-[#3B82F6]/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] border border-[#23334A] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
           >
             Close
           </button>

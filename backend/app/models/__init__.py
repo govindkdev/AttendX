@@ -1,6 +1,8 @@
 from app.models.entities import (
     Base,
     UserRole,
+    InstitutionStatus,
+    SubscriptionPlan,
     LectureSessionStatus,
     AttendanceStatus,
     VerificationMethod,
@@ -10,6 +12,7 @@ from app.models.entities import (
     NotificationChannel,
     DeliveryStatus,
     JobStatus,
+    Institution,
     User,
     Department,
     Course,
@@ -47,6 +50,8 @@ from app.models.entities import (
 __all__ = [
     "Base",
     "UserRole",
+    "InstitutionStatus",
+    "SubscriptionPlan",
     "LectureSessionStatus",
     "AttendanceStatus",
     "VerificationMethod",
@@ -56,6 +61,7 @@ __all__ = [
     "NotificationChannel",
     "DeliveryStatus",
     "JobStatus",
+    "Institution",
     "User",
     "Department",
     "Course",

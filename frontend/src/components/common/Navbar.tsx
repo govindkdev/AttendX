@@ -49,13 +49,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPortalModal }) => {
               <img
                 src="/assets/attendx-logo.png"
                 alt="AttendX"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl shadow-xs group-hover:scale-105 transition-transform"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl shadow-xs group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.6)] transition-all duration-300"
               />
               <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-[#F8FAFC]">
-                  Attend<span className="text-[#3B82F6]">X</span>
+                <span className="text-xl font-bold tracking-tight text-[#F8FAFC] group-hover:text-white transition-colors">
+                  Attend<span className="text-[#3B82F6] group-hover:text-[#22D3EE] group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all">X</span>
                 </span>
-                <span className="text-[10px] text-[#A1AEC2] tracking-wider uppercase font-medium hidden sm:inline -mt-1">
+                <span className="text-[10px] text-[#A1AEC2] tracking-wider uppercase font-medium hidden sm:inline -mt-1 group-hover:text-[#3B82F6] transition-colors">
                   Smart Campus
                 </span>
               </div>
@@ -69,10 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPortalModal }) => {
                   to={link.path}
                   end={link.end}
                   className={({ isActive }) =>
-                    `text-sm transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm ${
+                    `text-sm transition-all duration-200 relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm hover:-translate-y-0.5 ${
                       isActive
-                        ? 'text-blue-600 font-semibold text-[#3B82F6] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#3B82F6] after:rounded-full'
-                        : 'text-slate-600 text-[#A1AEC2] hover:text-[#F8FAFC]'
+                        ? 'font-semibold text-[#3B82F6] drop-shadow-[0_0_8px_rgba(59,130,246,0.6)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gradient-to-r after:from-[#3B82F6] after:to-[#22D3EE] after:rounded-full after:shadow-[0_0_8px_#3B82F6]'
+                        : 'text-[#A1AEC2] hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]'
                     }`
                   }
                 >
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPortalModal }) => {
                 <button
                   type="button"
                   onClick={() => navigate(getDashboardPath())}
-                  className="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-[#2563EB] hover:bg-[#1D4ED8] shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                  className="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-[#2563EB] hover:bg-[#1D4ED8] shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(59,130,246,0.65)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-200 cursor-pointer"
                 >
                   Dashboard <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPortalModal }) => {
                 <button
                   type="button"
                   onClick={handleOpenPortalModal}
-                  className="inline-flex items-center px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] hover:opacity-95 shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02] cursor-pointer"
+                  className="inline-flex items-center px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] hover:opacity-100 shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_28px_rgba(59,130,246,0.7),0_0_45px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-200 cursor-pointer border border-white/10 hover:border-white/30"
                 >
                   Login
                 </button>

@@ -123,7 +123,7 @@ export const Contact: React.FC = () => {
                   <input
                     type="text"
                     {...register('name')}
-                    placeholder="e.g. Dr. Rajesh Sharma"
+                    placeholder="e.g. er. Govind kushwaha"
                     className="w-full bg-[#0D1525] px-4 py-2.5 rounded-xl border border-[#23334A] text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6]/30 transition-all"
                   />
                   {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name.message}</p>}

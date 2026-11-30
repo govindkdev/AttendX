@@ -81,7 +81,8 @@ def require_roles(*allowed_roles: UserRole) -> Callable:
     return role_checker
 
 # Predefined role dependencies
-require_admin = require_roles(UserRole.ADMIN)
-require_teacher = require_roles(UserRole.TEACHER, UserRole.ADMIN)
+require_super_admin = require_roles(UserRole.SUPER_ADMIN)
+require_admin = require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN)
+require_teacher = require_roles(UserRole.TEACHER, UserRole.ADMIN, UserRole.SUPER_ADMIN)
 require_student = require_roles(UserRole.STUDENT)
 require_authenticated = get_current_user

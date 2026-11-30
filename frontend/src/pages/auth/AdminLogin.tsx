@@ -62,27 +62,27 @@ export const AdminLogin: React.FC = () => {
         <div className="flex items-center justify-between mb-6">
           <Link
             to="/get-started"
-            className="inline-flex items-center text-xs font-semibold text-[#A1AEC2] hover:text-[#F8FAFC] p-2 rounded-xl bg-[#111D30] border border-[#23334A] transition-colors"
+            className="inline-flex items-center text-xs font-semibold text-[#A1AEC2] hover:text-[#22D3EE] p-2 px-3 rounded-xl bg-[#111D30] border border-[#23334A] hover:border-[#22D3EE] hover:shadow-[0_0_15px_rgba(34,211,238,0.25)] transition-all duration-200"
           >
             <ArrowLeft className="w-4 h-4 mr-1.5" /> All Portals
           </Link>
-          <Link to="/" className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2 group">
             <img
               src="/assets/attendx-logo.png"
               alt="AttendX"
-              className="w-8 h-8 object-contain rounded-xl"
+              className="w-8 h-8 object-contain rounded-xl group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all"
             />
-            <span className="text-lg font-bold tracking-tight text-[#F8FAFC]">AttendX</span>
+            <span className="text-lg font-bold tracking-tight text-[#F8FAFC]">Attend<span className="text-[#3B82F6] group-hover:text-[#22D3EE] transition-colors">X</span></span>
           </Link>
         </div>
 
         {/* Card Header */}
         <div className="text-center">
-          <div className="w-14 h-14 rounded-2xl bg-purple-500/10 text-[#8B5CF6] border border-purple-500/25 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-2xl bg-purple-500/15 text-[#A855F7] border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.35)] flex items-center justify-center mx-auto mb-4">
             <Shield className="w-7 h-7" />
           </div>
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[11px] font-semibold mb-2">
-            <Lock className="w-3 h-3" />
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[11px] font-semibold mb-2 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+            <Lock className="w-3 h-3 text-[#A855F7]" />
             <span>Restricted Governance Portal</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
@@ -95,7 +95,7 @@ export const AdminLogin: React.FC = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-[#111D30] py-8 px-6 sm:px-8 rounded-3xl border border-[#23334A] shadow-2xl space-y-6">
+        <div className="bg-[#111D30] py-8 px-6 sm:px-8 rounded-3xl border border-[#2B3E60] hover:border-[#8B5CF6]/60 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_35px_rgba(139,92,246,0.2)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_45px_rgba(139,92,246,0.35)] transition-all duration-300 space-y-6">
           {errorMsg && (
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs sm:text-sm flex items-start space-x-2.5">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
@@ -137,10 +137,10 @@ export const AdminLogin: React.FC = () => {
             <button
               type="submit"
               disabled={loading || !identifier.trim() || !password}
-              className="w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center space-x-2 shadow-lg shadow-purple-600/20"
+              className="w-full mt-2 py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] hover:opacity-100 shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_35px_rgba(139,92,246,0.7),0_0_55px_rgba(59,130,246,0.4)] hover:-translate-y-0.5 hover:scale-[1.02] active:scale-95 disabled:opacity-50 transition-all duration-250 flex items-center justify-center space-x-2 border border-white/10 hover:border-white/30 cursor-pointer"
             >
               <span>{loading ? 'Authenticating...' : 'Sign in as Administrator'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1" />
             </button>
           </form>
 
@@ -154,14 +154,14 @@ export const AdminLogin: React.FC = () => {
           {/* Other Portal Quick Switcher */}
           <div className="pt-2 flex items-center justify-between text-xs text-[#64748B]">
             <Link
-              to="/login/student"
-              className="hover:text-[#A1AEC2] transition-colors flex items-center"
+              to="/student/login"
+              className="hover:text-[#22D3EE] hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.5)] transition-all flex items-center"
             >
               <GraduationCap className="w-3.5 h-3.5 mr-1" /> Student Login
             </Link>
             <Link
-              to="/login/teacher"
-              className="hover:text-[#A1AEC2] transition-colors flex items-center"
+              to="/teacher/login"
+              className="hover:text-[#3B82F6] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] transition-all flex items-center"
             >
               <User className="w-3.5 h-3.5 mr-1" /> Faculty Login
             </Link>

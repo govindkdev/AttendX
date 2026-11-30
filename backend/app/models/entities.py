@@ -10,9 +10,21 @@ from app.db.session import Base
 
 # Enums
 class UserRole(str, enum.Enum):
+    SUPER_ADMIN = "SUPER_ADMIN"
     ADMIN = "ADMIN"
     TEACHER = "TEACHER"
     STUDENT = "STUDENT"
+
+class InstitutionStatus(str, enum.Enum):
+    ACTIVE = "ACTIVE"
+    SUSPENDED = "SUSPENDED"
+    PENDING = "PENDING"
+
+class SubscriptionPlan(str, enum.Enum):
+    FREE = "FREE"
+    BASIC = "BASIC"
+    PROFESSIONAL = "PROFESSIONAL"
+    ENTERPRISE = "ENTERPRISE"
 
 class LectureSessionStatus(str, enum.Enum):
     SCHEDULED = "SCHEDULED"
@@ -67,6 +79,28 @@ class JobStatus(str, enum.Enum):
 
 # --- Models ---
 
+class Institution(Base):
+    __tablename__ = "institutions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    code = Column(String(32), unique=True, index=True, nullable=False) # e.g. GCRG-001
+    name = Column(String(255), nullable=False) # e.g. "GCRG Group of Institutions"
+    slug = Column(String(64), unique=True, index=True, nullable=False) # e.g. "gcrg"
+    address = Column(Text, nullable=True)
+    contact_email = Column(String(255), nullable=True)
+    contact_phone = Column(String(32), nullable=True)
+    status = Column(Enum(InstitutionStatus), default=InstitutionStatus.ACTIVE, nullable=False)
+    subscription_plan = Column(Enum(SubscriptionPlan), default=SubscriptionPlan.ENTERPRISE, nullable=False)
+    subscription_expires_at = Column(DateTime(timezone=True), nullable=True)
+    max_students = Column(Integer, default=5000, nullable=False)
+    max_teachers = Column(Integer, default=200, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
+
+    # Relationships
+    users = relationship("User", back_populates="institution")
+    departments = relationship("Department", back_populates="institution")
+
 class User(Base):
     __tablename__ = "users"
 
@@ -80,10 +114,12 @@ class User(Base):
     avatar_url = Column(String(255), nullable=True)
     is_active = Column(Boolean, default=True, nullable=False)
     must_change_password = Column(Boolean, default=False, nullable=False)
+    institution_id = Column(Integer, ForeignKey("institutions.id", ondelete="SET NULL"), nullable=True, index=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
 
     # Relationships
+    institution = relationship("Institution", back_populates="users")
     student_profile = relationship("StudentProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
     teacher_profile = relationship("TeacherProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
     notifications = relationship("Notification", back_populates="recipient", cascade="all, delete-orphan")
@@ -96,8 +132,10 @@ class Department(Base):
     name = Column(String(128), nullable=False)
     description = Column(Text, nullable=True)
     is_active = Column(Boolean, default=True, nullable=False)
+    institution_id = Column(Integer, ForeignKey("institutions.id", ondelete="SET NULL"), nullable=True, index=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
+    institution = relationship("Institution", back_populates="departments")
     courses = relationship("Course", back_populates="department")
     teachers = relationship("TeacherProfile", back_populates="department")
 

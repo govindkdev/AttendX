@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #070B14;
+    --bg-secondary: #0D1527;
+    --bg-card: #111C33;
+    --bg-card-hover: #162442;
+    --border-color: #1E2D4A;
+    --border-hover: #2E436E;
+    --primary: #3B82F6;
+    --primary-gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    --cyan: #06B6D4;
+    --purple: #8B5CF6;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2D4A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E436E;
+}
+
+.bg-radial-glow {
+  background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 45%),
+                    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.05), transparent 40%);
+}
+
+.glass-panel {
+  background: rgba(17, 28, 51, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 45, 74, 0.8);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(59, 130, 246, 0.2);
+}
+
+/* ==========================================================================
+   SUPER ADMIN NEON GLOW & HOVER EFFECTS
+   ========================================================================== */
+
+.sa-stat-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow, border-color;
+}
+
+.sa-stat-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.6) !important;
+}
+
+.sa-table-row {
+  transition: all 0.2s ease-in-out;
+}
+
+.sa-table-row:hover {
+  background-color: rgba(22, 36, 66, 0.6);
+  box-shadow: inset 2px 0 0 #3B82F6;
+}
+
+.sa-btn-primary {
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+}
+
+.sa-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.65), 0 0 50px rgba(139, 92, 246, 0.35);
+  opacity: 1;
+}
+
+.sa-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.sa-nav-item {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sa-nav-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+}

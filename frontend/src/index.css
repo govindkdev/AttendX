@@ -77,30 +77,212 @@
   background-color: #111D30;
   border: 1px solid #23334A;
   border-radius: 1rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .attendx-card:hover {
-  border-color: rgba(59, 130, 246, 0.4);
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(59, 130, 246, 0.2);
 }
 
 .attendx-elevated {
   background-color: #16243A;
   border: 1px solid #23334A;
   border-radius: 1rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.attendx-elevated:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(34, 211, 238, 0.15);
 }
 
 .attendx-gradient-cta {
   background: linear-gradient(135deg, #2563EB 0%, #8B5CF6 100%);
   color: #FFFFFF;
   font-weight: 600;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+  position: relative;
+  overflow: hidden;
 }
 
 .attendx-gradient-cta:hover {
-  opacity: 0.95;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+  opacity: 0.98;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.55), 0 0 50px rgba(139, 92, 246, 0.35);
+}
+
+.attendx-gradient-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   NEON LIGHTING & HOVER GLOW SYSTEM
+   ========================================================================== */
+
+/* Neon Text Glow */
+.neon-text-blue {
+  text-shadow: 0 0 12px rgba(59, 130, 246, 0.65), 0 0 24px rgba(34, 211, 238, 0.4);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.75), 0 0 24px rgba(59, 130, 246, 0.45);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.75), 0 0 24px rgba(168, 85, 247, 0.45);
+}
+
+/* Neon Glow Cards */
+.neon-glow-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow, border-color;
+}
+
+.neon-glow-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.7) !important;
+}
+
+.neon-glow-cyan-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-glow-cyan-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(34, 211, 238, 0.3);
+  border-color: rgba(34, 211, 238, 0.7) !important;
+}
+
+.neon-glow-purple-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-glow-purple-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(139, 92, 246, 0.3);
+  border-color: rgba(139, 92, 246, 0.7) !important;
+}
+
+.neon-glow-emerald-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-glow-emerald-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(34, 197, 94, 0.3);
+  border-color: rgba(34, 197, 94, 0.7) !important;
+}
+
+.neon-glow-amber-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-glow-amber-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(245, 158, 11, 0.3);
+  border-color: rgba(245, 158, 11, 0.7) !important;
+}
+
+/* Glassmorphic Neon Border Shimmer */
+.neon-border-pulse {
+  position: relative;
+}
+
+.neon-border-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(139, 92, 246, 0.3), rgba(34, 211, 238, 0.6));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.neon-border-pulse:hover::after {
+  opacity: 1;
+}
+
+/* Light Sweep Shine Effect on Hover */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.neon-shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-shine-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), rgba(59, 130, 246, 0.15), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.neon-shine-hover:hover::before {
+  animation: lightSweep 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Interactive Neon Button */
+.neon-btn-glow {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-btn-glow:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), 0 0 45px rgba(139, 92, 246, 0.35);
+}
+
+.neon-btn-glow:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Neon Outline Button */
+.neon-btn-outline {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-btn-outline:hover {
+  border-color: #22D3EE !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35), inset 0 0 12px rgba(34, 211, 238, 0.12);
+}
+
+/* Neon Icon Container Glow */
+.neon-icon-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .neon-icon-glow {
+  transform: scale(1.12);
+  box-shadow: 0 0 20px currentColor;
 }
 
 .attendx-gradient-text {

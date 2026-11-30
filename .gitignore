@@ -28,4 +28,7 @@ storage/
 # Backups
 *_backup_*/
 frontend_backup_20261125/
+*.backup*
+*.backup_*
+
 
